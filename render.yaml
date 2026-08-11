@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: stockpulse-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false        # Set this manually in the Render dashboard
+      - key: JWT_SECRET
+        sync: false        # Set this manually in the Render dashboard
+      - key: JWT_EXPIRE
+        value: 15m
+      - key: JWT_REFRESH_SECRET
+        sync: false        # Set this manually in the Render dashboard
+      - key: JWT_REFRESH_EXPIRE
+        value: 7d
+      - key: CLIENT_URL
+        sync: false        # Set to your Vercel frontend URL, e.g. https://stockpulse.vercel.app
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX
+        value: 100
+    healthCheckPath: /api/health

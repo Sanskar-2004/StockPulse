@@ -2,9 +2,15 @@ import axios from 'axios';
 import store from '../redux/store';
 import { updateAccessToken, logout } from '../redux/slices/authSlice';
 
+// In production, use the full backend URL from the env variable.
+// In local dev, fall back to '/api' (handled by the Vite proxy in vite.config.js).
+const BASE_URL = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api';
+
 // Create axios instance
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: BASE_URL,
   withCredentials: true, // Required for httpOnly refresh token cookie
   timeout: 15000,
   headers: {

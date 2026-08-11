@@ -10,7 +10,11 @@ export const connectSocket = (dispatch, userId = null) => {
     return socket;
   }
 
-  socket = io(window.location.origin, {
+  // In production, connect to the deployed backend URL.
+  // In local dev, connect to the same origin (Vite proxy forwards /socket.io to the backend).
+  const serverUrl = import.meta.env.VITE_API_URL || window.location.origin;
+
+  socket = io(serverUrl, {
     withCredentials: true,
     reconnection: true,
     reconnectionAttempts: 10,

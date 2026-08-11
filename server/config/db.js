@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const { MongoMemoryServer } = require('mongodb-memory-server');
 
 const User = require('../models/User');
 let mongod = null;
@@ -35,23 +34,31 @@ const seedDemoUsers = async () => {
 const connectDB = async () => {
   try {
     const defaultUri = process.env.MONGO_URI || 'mongodb://localhost:27017/stock_trading_db';
-    
+
     try {
       console.log(`📡 Attempting to connect to MongoDB: ${defaultUri}...`);
       const conn = await mongoose.connect(defaultUri, {
-        serverSelectionTimeoutMS: 3000,
+        serverSelectionTimeoutMS: 5000,
       });
-      console.log(`✅ MongoDB Connected to user database: ${conn.connection.host}`);
+      console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
     } catch (err) {
-      console.log(`⚠️ Local MongoDB connection failed: ${err.message}`);
-      console.log(`🚀 Starting in-memory MongoDB fallback server...`);
-      
+      // In production, never fall back to in-memory — fail fast so the error is visible
+      if (process.env.NODE_ENV === 'production') {
+        console.error(`❌ MongoDB connection failed in production: ${err.message}`);
+        process.exit(1);
+      }
+
+      // Dev/test fallback: use an in-memory MongoDB instance
+      console.log(`⚠️ Primary MongoDB failed: ${err.message}`);
+      console.log(`🚀 Starting in-memory MongoDB fallback (dev only)...`);
+
+      const { MongoMemoryServer } = require('mongodb-memory-server');
       mongod = await MongoMemoryServer.create();
       const memoryUri = mongod.getUri();
       console.log(`ℹ️ In-memory MongoDB running at: ${memoryUri}`);
-      
+
       const conn = await mongoose.connect(memoryUri);
-      console.log(`✅ Connected successfully to In-Memory MongoDB database!`);
+      console.log(`✅ Connected to In-Memory MongoDB!`);
     }
 
     // Seed demo users automatically

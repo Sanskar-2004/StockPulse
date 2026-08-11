@@ -26,7 +26,14 @@ const server = http.createServer(app);
 // ─── Socket.io Setup (used in Phase 2) ────────────────────────────────────────
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const isVercel = /https:\/\/.*\.vercel\.app$/.test(origin);
+      const isClient = origin === (process.env.CLIENT_URL || 'http://localhost:5173');
+      const isLocal = origin === 'http://localhost:5173';
+      if (isVercel || isClient || isLocal) return callback(null, true);
+      return callback(new Error(`Socket CORS: Origin ${origin} not allowed`));
+    },
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -44,9 +51,23 @@ app.use(
 );
 
 // ─── CORS ──────────────────────────────────────────────────────────────────────
+const allowedOrigins = [
+  process.env.CLIENT_URL || 'http://localhost:5173',
+  'http://localhost:5173',
+  /https:\/\/.*\.vercel\.app$/,  // Allow all Vercel preview + production URLs
+];
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      // Allow requests with no origin (mobile apps, curl, etc.)
+      if (!origin) return callback(null, true);
+      const isAllowed = allowedOrigins.some((allowed) =>
+        allowed instanceof RegExp ? allowed.test(origin) : allowed === origin
+      );
+      if (isAllowed) return callback(null, true);
+      return callback(new Error(`CORS: Origin ${origin} not allowed`));
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],

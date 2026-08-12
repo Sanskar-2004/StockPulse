@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import Sidebar from '../components/layout/Sidebar';
+import Navbar from '../components/layout/Navbar';
 import MobileBottomNav from '../components/layout/MobileBottomNav';
 import { selectSidebarCollapsed } from '../redux/slices/uiSlice';
 

@@ -37,9 +37,8 @@ const Navbar = () => {
         {/* Mobile hamburger */}
         <button
           onClick={() => dispatch(toggleMobileSidebar())}
-          className="btn btn-ghost btn-icon"
+          className="btn btn-ghost btn-icon mobile-menu-btn"
           aria-label="Open menu"
-          style={{ display: 'none' }}
           id="mobile-menu-btn"
         >
           <Menu size={18} />

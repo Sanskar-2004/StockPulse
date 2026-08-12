@@ -1004,8 +1004,116 @@ a:hover { color: var(--brand-primary-hover); }
   to { transform: rotate(360deg); }
 }
 
-/* ─── Responsive Helpers ─────────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  .auth-card { padding: 28px 24px; }
-  .page-container { padding: 12px; }
+/* ─── Mobile Bottom Navigation ────────────────────────────────────────────────── */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--surface-1);
+  border-top: 1px solid var(--border);
+  z-index: 40;
+  padding: 4px 8px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
+
+.mobile-bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--text-tertiary);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.mobile-bottom-nav-item.active {
+  color: var(--brand-primary);
+}
+
+.mobile-nav-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background: var(--danger);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 99px;
+  min-width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* ─── Responsive Helpers ─────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding-bottom: 72px; /* Prevent bottom nav overlay */
+  }
+
+  .page-container {
+    padding: 14px 12px;
+  }
+
+  /* Responsive stock table wrapper */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Responsive Search bar */
+  .navbar form input {
+    width: 140px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.4rem; }
+  h2 { font-size: 1.25rem; }
+  
+  .navbar form input {
+    width: 110px !important;
+    font-size: 12px;
+  }
+
+  .auth-card { padding: 20px 16px; }
+  
+  .btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+

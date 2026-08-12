@@ -16,7 +16,7 @@ const watchlistRoutes = require('./routes/watchlistRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const { seedStocks } = require('./utils/seeder');
-const { startStockSimulation } = require('./services/stockSimulator');
+const { startRealStockService } = require('./services/realStockService');
 const { errorHandler, notFound } = require('./middleware/errorMiddleware');
 
 // ─── Initialize Express ────────────────────────────────────────────────────────
@@ -152,8 +152,8 @@ const startServer = async () => {
   // Seed initial stocks list
   await seedStocks();
 
-  // Start real-time price fluctuation simulator
-  startStockSimulation(io);
+  // Start real-time live stock data engine
+  startRealStockService(io, 5000);
 
   server.listen(PORT, () => {
     console.log(`\n🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);

@@ -2,12 +2,11 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import Sidebar from '../components/layout/Sidebar';
-import Navbar from '../components/layout/Navbar';
-import { selectSidebarCollapsed, selectMobileSidebarOpen } from '../redux/slices/uiSlice';
+import MobileBottomNav from '../components/layout/MobileBottomNav';
+import { selectSidebarCollapsed } from '../redux/slices/uiSlice';
 
 const DashboardLayout = () => {
   const isCollapsed = useSelector(selectSidebarCollapsed);
-  const isMobileOpen = useSelector(selectMobileSidebarOpen);
 
   return (
     <div className="layout-wrapper">
@@ -24,6 +23,9 @@ const DashboardLayout = () => {
           <Outlet />
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav />
     </div>
   );
 };

@@ -55,9 +55,24 @@ const seedStocks = async () => {
     // Clear and create new stocks
     await Stock.deleteMany({});
     
+    const usTickers = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'TSLA', 'META', 'JPM', 'BAC', 'GS', 'MS', 'WMT', 'KO', 'PG', 'NKE', 'JNJ', 'UNH', 'LLY', 'PFE', 'XOM', 'CVX', 'BP', 'CAT'];
+    const approxRate = 83.5;
+
     // Save to trigger Mongoose pre-save hook for change and changePercent calculations
     for (const stockData of sampleStocks) {
-      const stock = new Stock(stockData);
+      const isUs = usTickers.includes(stockData.symbol);
+      const mult = isUs ? approxRate : 1;
+      
+      const inrStockData = {
+        ...stockData,
+        currentPrice: parseFloat((stockData.currentPrice * mult).toFixed(2)),
+        previousClose: parseFloat((stockData.previousClose * mult).toFixed(2)),
+        open: parseFloat((stockData.open * mult).toFixed(2)),
+        high: parseFloat((stockData.high * mult).toFixed(2)),
+        low: parseFloat((stockData.low * mult).toFixed(2)),
+      };
+
+      const stock = new Stock(inrStockData);
       await stock.save();
     }
 
